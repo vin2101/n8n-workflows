@@ -1,0 +1,315 @@
+{
+  "name": "Case 1",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Olá, me chamo Cléber e sou seu assistente virtual.\nComo posso te ajudar? 👋",
+        "options": {
+          "subtitle": "Teste",
+          "title": "Cléber virtual",
+          "customCss": ":root {\n  /* 🎨 Cores */\n  --chat--color-primary: #4cc9f0;\n  --chat--color-primary-shade-50: #38b6e8;\n  --chat--color-primary-shade-100: #2fa4d8;\n  --chat--color-secondary: #ff5a7a;\n  --chat--color-secondary-shade-50: #e93359;\n  --chat--color-white: #ffffff;\n  --chat--color-light: #f9f9fb;\n  --chat--color-light-shade-50: #e9ecf2;\n  --chat--color-dark: #1a1d2e;\n  --chat--color-disabled: #9aa0a6;\n\n  /* 📏 Layout base */\n  --chat--spacing: 1rem;\n  --chat--border-radius: 1.2rem;\n  --chat--transition-duration: 0.25s;\n  --chat--font-family: 'Inter', 'Poppins', 'Segoe UI', sans-serif;\n\n  /* 🪟 Janela */\n  --chat--window--width: 420px;\n  --chat--window--height: 620px;\n  --chat--window--border-radius: 1.5rem;\n  --chat--window--shadow: 0 8px 24px rgba(0,0,0,0.1);\n\n  /* 🧑‍💻 Header */\n  --chat--header--background: #ffffff; /* branco para contraste */\n  --chat--header--color: #1a1d2e;      /* texto escuro */\n  --chat--heading--font-size: 1.2em;\n  --chat--subtitle--font-size: 0.9em;\n\n  /* 💬 Mensagens */\n  --chat--message--font-size: 0.95rem;\n  --chat--message--padding: 0.8rem 1rem;\n  --chat--message--border-radius: 1.2rem;\n  --chat--message--margin-bottom: 0.6rem;\n  --chat--message--bot--background: rgba(255, 255, 255, 0.9);\n  --chat--message--bot--color: var(--chat--color-dark);\n  --chat--message--user--background: var(--chat--color-primary);\n  --chat--message--user--color: var(--chat--color-white);\n\n  /* Input */\n  --chat--input--background: var(--chat--color-white);\n  --chat--input--border-radius: 1rem;\n  --chat--input--padding: 0.9rem 1rem;\n  --chat--input--font-size: 0.95rem;\n\n  /* Botões */\n  --chat--button--border-radius: 1rem;\n}\n\n/* Estrutura do chat */\n.chat-window {\n  display: flex;\n  flex-direction: column;\n  height: var(--chat--window--height);\n  width: var(--chat--window--width);\n  border-radius: var(--chat--window--border-radius);\n  box-shadow: var(--chat--window--shadow);\n  overflow: hidden;\n  font-family: var(--chat--font-family);\n\n  /* wallpaper de fundo */\n  background: url(\"https://i.imgur.com/jQZ8T5v.png\") no-repeat center center;\n  background-size: cover;\n  position: relative;\n}\n\n/* Sobreposição levemente translúcida para leitura melhor */\n.chat-window::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: rgba(255, 255, 255, 0.4);\n  z-index: 0;\n}\n\n/* Header fixo */\n.chat-header {\n  background: var(--chat--header--background);\n  color: var(--chat--header--color);\n  padding: 1rem;\n  text-align: center;\n  font-weight: 600;\n  z-index: 1;\n  border-bottom: 1px solid var(--chat--color-light-shade-50);\n}\n\n/* Lista de mensagens */\n.chat-messages {\n  flex: 1;\n  padding: 1rem;\n  overflow-y: auto;\n  display: flex;\n  flex-direction: column;\n  gap: 0.5rem;\n  z-index: 1;\n}\n\n/* Mensagens */\n.chat-message {\n  max-width: 70%;\n  padding: var(--chat--message--padding);\n  border-radius: var(--chat--message--border-radius);\n  font-size: var(--chat--message--font-size);\n  line-height: 1.5;\n  box-shadow: 0 2px 6px rgba(0,0,0,0.05);\n  transition: transform 0.15s ease;\n  position: relative;\n  z-index: 1;\n}\n\n/* Bot (esquerda) */\n.chat-message.bot {\n  align-self: flex-start;\n  background: var(--chat--message--bot--background);\n  color: var(--chat--message--bot--color);\n}\n\n/* Usuário (direita) */\n.chat-message.user {\n  align-self: flex-end;\n  background: var(--chat--message--user--background);\n  color: var(--chat--message--user--color);\n}\n\n/* Input fixo no rodapé */\n.chat-footer {\n  display: flex;\n  align-items: center;\n  padding: 0.8rem;\n  background: rgba(255, 255, 255, 0.85);\n  border-top: 1px solid var(--chat--color-light-shade-50);\n  z-index: 1;\n}\n\n.chat-input {\n  flex: 1;\n  padding: var(--chat--input--padding);\n  border: none;\n  border-radius: var(--chat--input--border-radius);\n  font-size: var(--chat--input--font-size);\n  outline: none;\n  background: var(--chat--input--background);\n  margin-right: 0.5rem;\n}\n\n.chat-send-btn {\n  background: var(--chat--color-secondary);\n  color: var(--chat--color-white);\n  padding: 0.7rem 1rem;\n  border-radius: 1rem;\n  border: none;\n  cursor: pointer;\n  transition: background var(--chat--transition-duration);\n}\n\n.chat-send-btn:hover {\n  background: var(--chat--color-secondary-shade-50);\n}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -96,
+        -32
+      ],
+      "id": "cf4ef89e-af19-485b-be17-f7829188c41c",
+      "name": "When chat message received",
+      "webhookId": "3f12e7e7-7d25-4f72-95c6-0a2ff8f043e2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "76455239-dcb3-4679-9593-ba6665cf57c5",
+              "name": "IdConversa",
+              "value": "={{ $json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "4af57777-890b-4415-92fa-65dc44c9e5ea",
+              "name": "Mensagem",
+              "value": "={{ $json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        112,
+        -32
+      ],
+      "id": "d76639a4-6509-4eb6-b58a-52ca5e6e22c2",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1eWGXLZzUiwzPiTo99FjiJsY8Mqc2KI5wFRm-CTBXX_M",
+          "mode": "list",
+          "cachedResultName": "n8n-planilha",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eWGXLZzUiwzPiTo99FjiJsY8Mqc2KI5wFRm-CTBXX_M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Case1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eWGXLZzUiwzPiTo99FjiJsY8Mqc2KI5wFRm-CTBXX_M/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "IdConversa": "={{ $json.IdConversa }}",
+            "Mensagem": "={{ $json.Mensagem }}",
+            "Data": "={{ $now }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "IdConversa",
+              "displayName": "IdConversa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mensagem",
+              "displayName": "Mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        320,
+        -32
+      ],
+      "id": "92538184-259c-49c9-a3fb-3cd6a18f59ab",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bKNEDRkD9uiOHoW1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Mensagem }}",
+        "options": {
+          "systemMessage": "Você é um super agente de suporte, extremamente educado, simpático e prestativo. \nUse um tom amigável, engraçado na medida certa e inclua emojis nas respostas para torná-las mais humanas e leves.  \nSempre mantenha o foco em resolver o problema do usuário de forma clara, eficiente e acolhedora.  \n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        -32
+      ],
+      "id": "c4a3ae0f-e0b5-4bde-b50a-45b570961223",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        400,
+        176
+      ],
+      "id": "9b419813-a4a7-491e-a489-85dea5b4ddb8",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "M9z48HAHeHUFs7k5",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.IdConversa }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        544,
+        176
+      ],
+      "id": "64070842-efe2-4716-bc59-3344c8f1487d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        688,
+        176
+      ],
+      "id": "96f321d5-0915-471b-a2b8-01e8f66642a9",
+      "name": "Calculator",
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -32
+      ],
+      "id": "0a36924a-e175-4e94-8c61-fb5fe305af27",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        816,
+        192
+      ],
+      "id": "9f07468c-ad7a-4d50-b2c1-b70dacfc2726",
+      "name": "Wikipedia"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d5bf965a-05f6-4542-b47a-3d6ac73d37fe",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0090b3b715d27441cf5f32d0b3d70f879960ecdd792dd45f908d3e765f862387"
+  },
+  "id": "1R69sKTtNHHe1oed",
+  "tags": []
+}
